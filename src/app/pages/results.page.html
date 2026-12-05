@@ -1,0 +1,18 @@
+<ion-header><ion-toolbar color="primary"><ion-title>Regional results</ion-title></ion-toolbar></ion-header>
+<ion-content class="ion-padding">
+  <main class="panel">
+    <h1>Regional results</h1>
+    <p *ngIf="region">Region: <strong>{{ region }}</strong></p>
+    <ion-text color="danger" *ngIf="error"><p>{{ error }}</p></ion-text>
+    <ion-list *ngIf="results.length">
+      <ion-item *ngFor="let row of results">
+        <ion-label>
+          <h2>{{ row.candidateId }}</h2>
+          <p>{{ row.electionName }}</p>
+        </ion-label>
+        <ion-badge slot="end">{{ row.votes }}</ion-badge>
+      </ion-item>
+    </ion-list>
+    <p *ngIf="!error && !results.length">No results are available for the currently open election.</p>
+  </main>
+</ion-content>

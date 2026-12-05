@@ -1,0 +1,14 @@
+<ion-header><ion-toolbar color="primary"><ion-title>Staff registration</ion-title></ion-toolbar></ion-header>
+<ion-content class="ion-padding">
+  <main class="panel">
+    <h1>Regional counter registration</h1>
+    <p>Accounts remain pending until an administrator approves them.</p>
+    <ion-item><ion-input label="Email" labelPlacement="stacked" type="email" [(ngModel)]="email"></ion-input></ion-item>
+    <ion-item><ion-input label="Password (8+ characters)" labelPlacement="stacked" type="password" [(ngModel)]="password"></ion-input></ion-item>
+    <ion-item><ion-input label="Region" labelPlacement="stacked" [(ngModel)]="region"></ion-input></ion-item>
+    <ion-button expand="block" (click)="register()" [disabled]="!email || password.length < 8 || !region">Submit registration</ion-button>
+    <ion-text color="success" *ngIf="message"><p>{{ message }}</p></ion-text>
+    <ion-text color="danger" *ngIf="error"><p>{{ error }}</p></ion-text>
+    <p><a routerLink="/staff-login">Back to staff login</a></p>
+  </main>
+</ion-content>

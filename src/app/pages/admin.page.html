@@ -1,0 +1,60 @@
+<ion-header><ion-toolbar color="primary"><ion-title>Systems administration</ion-title></ion-toolbar></ion-header>
+<ion-content class="ion-padding">
+  <main class="panel admin-panel">
+    <h1>Systems administration</h1>
+    <ion-text color="success" *ngIf="message"><p>{{ message }}</p></ion-text>
+    <ion-text color="danger" *ngIf="error"><p>{{ error }}</p></ion-text>
+
+    <h2>Pending staff</h2>
+    <p *ngIf="!pendingStaff.length">There are no pending registrations.</p>
+    <ion-list *ngIf="pendingStaff.length">
+      <ion-item *ngFor="let person of pendingStaff">
+        <ion-label>{{ person.email }} · {{ person.region }}</ion-label>
+        <ion-button slot="end" (click)="approve(person.id)">Approve</ion-button>
+        <ion-button slot="end" color="medium" (click)="disable(person.id)">Disable</ion-button>
+      </ion-item>
+    </ion-list>
+
+    <h2>Elections</h2>
+    <ion-list>
+      <ion-item *ngFor="let election of elections">
+        <ion-label>
+          <h3>{{ election.name }} · {{ election.status }}</h3>
+          <p>{{ election.startAt | date:'medium' }} – {{ election.endAt | date:'medium' }}</p>
+        </ion-label>
+        <ion-button slot="end" fill="outline" (click)="setStatus(election, 'open')">Open</ion-button>
+        <ion-button slot="end" color="medium" (click)="setStatus(election, 'closed')">Close</ion-button>
+      </ion-item>
+    </ion-list>
+    <h3>Schedule an election</h3>
+    <ion-item><ion-input label="Election name" labelPlacement="stacked" [(ngModel)]="electionName"></ion-input></ion-item>
+    <ion-item><ion-input label="Start time" labelPlacement="stacked" type="datetime-local" [(ngModel)]="startAt"></ion-input></ion-item>
+    <ion-item><ion-input label="End time" labelPlacement="stacked" type="datetime-local" [(ngModel)]="endAt"></ion-input></ion-item>
+    <ion-button (click)="createElection()" [disabled]="!electionName || !startAt || !endAt">Schedule election</ion-button>
+
+    <h2>Create a systems admin</h2>
+    <ion-item><ion-input label="Email" labelPlacement="stacked" type="email" [(ngModel)]="adminEmail"></ion-input></ion-item>
+    <ion-item><ion-input label="Password (8+ characters)" labelPlacement="stacked" type="password" [(ngModel)]="adminPassword"></ion-input></ion-item>
+    <ion-button (click)="createAdmin()" [disabled]="!adminEmail || adminPassword.length < 8">Create admin</ion-button>
+
+    <h2>All-region results</h2>
+    <ion-item>
+      <ion-select label="Election" [(ngModel)]="selectedElectionId">
+        <ion-select-option *ngFor="let election of elections" [value]="election.id">{{ election.name }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+    <ion-button (click)="viewResults()" [disabled]="!selectedElectionId">View results</ion-button>
+    <pre *ngIf="results">{{ results | json }}</pre>
+
+    <h2>Audit log</h2>
+    <ion-list>
+      <ion-item *ngFor="let entry of auditEntries">
+        <ion-label>
+          <h3>{{ entry.action }}</h3>
+          <p>{{ entry.createdAt | date:'medium' }} · {{ entry.actorType }} {{ entry.actorId }}</p>
+          <p>{{ entry.metadata }}</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+  </main>
+</ion-content>

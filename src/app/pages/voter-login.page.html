@@ -1,0 +1,17 @@
+<ion-header><ion-toolbar color="primary"><ion-title>Voter login</ion-title></ion-toolbar></ion-header>
+<ion-content class="ion-padding">
+  <main class="panel">
+    <h1>Cast your vote</h1>
+    <p>Enter your South African ID number to continue.</p>
+    <ion-note *ngIf="closedMessage" color="warning" class="notice">{{ closedMessage }}</ion-note>
+    <ion-item>
+      <ion-input label="South African ID number" labelPlacement="stacked" inputmode="numeric"
+        maxlength="13" [(ngModel)]="idNumber"></ion-input>
+    </ion-item>
+    <ion-button expand="block" (click)="login()" [disabled]="loading || !!closedMessage || !idNumber">
+      {{ loading ? 'Checking…' : 'Continue' }}
+    </ion-button>
+    <ion-text color="danger" *ngIf="error"><p>{{ error }}</p></ion-text>
+    <p><a routerLink="/staff-login">Staff portal</a></p>
+  </main>
+</ion-content>

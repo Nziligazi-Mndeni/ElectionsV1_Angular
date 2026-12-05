@@ -1,0 +1,11 @@
+<ion-header><ion-toolbar color="primary"><ion-title>Staff login</ion-title></ion-toolbar></ion-header>
+<ion-content class="ion-padding">
+  <main class="panel">
+    <h1>Staff portal</h1>
+    <ion-item><ion-input label="Email" labelPlacement="stacked" type="email" [(ngModel)]="email"></ion-input></ion-item>
+    <ion-item><ion-input label="Password" labelPlacement="stacked" type="password" [(ngModel)]="password"></ion-input></ion-item>
+    <ion-button expand="block" (click)="login()" [disabled]="loading || !email || !password">Sign in</ion-button>
+    <ion-text color="danger" *ngIf="error"><p>{{ error }}</p></ion-text>
+    <p>New regional counter? <a routerLink="/staff-register">Register here</a></p>
+  </main>
+</ion-content>

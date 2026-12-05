@@ -1,0 +1,16 @@
+<ion-header><ion-toolbar color="primary"><ion-title>Vote</ion-title></ion-toolbar></ion-header>
+<ion-content class="ion-padding">
+  <main class="panel">
+    <h1>Your ballot</h1>
+    <p>Enter the candidate or party ID on your ballot. Your selection can only be submitted once.</p>
+    <ion-item *ngIf="!message">
+      <ion-input label="Candidate / party ID" labelPlacement="stacked" [(ngModel)]="candidateId"></ion-input>
+    </ion-item>
+    <ion-button *ngIf="!message" expand="block" (click)="submitVote()" [disabled]="submitting || !candidateId">
+      Submit vote
+    </ion-button>
+    <ion-text color="success" *ngIf="message"><p>{{ message }}</p></ion-text>
+    <ion-text color="danger" *ngIf="error"><p>{{ error }}</p></ion-text>
+    <ion-button *ngIf="message" expand="block" fill="outline" (click)="finish()">Finish</ion-button>
+  </main>
+</ion-content>
